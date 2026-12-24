@@ -1,7 +1,7 @@
 # XQ-IDS: an INT8 IoT intrusion detector with SHAP explanations verified on edge devices
 
 XQ-IDS detects benign traffic and seven attack families of CICIoT2023 (DDoS, DoS, Mirai, reconnaissance,
-spoofing, web-based, brute force) with a small INT8-quantized MLP. Each SHAP explanation is checked against
+spoofing, web-based, brute force) dataset  with a small INT8-quantized MLP. Each SHAP explanation is checked against
 the full-precision (FP32) model with a gate:
 - top-10 feature overlap ≥ 0.8;
 - Spearman ρ ≥ 0.9 on |SHAP|.
