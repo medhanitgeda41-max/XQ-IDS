@@ -1,0 +1,7 @@
+ALERT: DDoS         (true: DDoS        ) -> explanation verified
+ALERT: DoS          (true: DDoS        ) -> explanation verified
+ALERT: Mirai        (true: Mirai       ) -> explanation verified
+ALERT: Recon        (true: Recon       ) -> explanation verified
+ALERT: BruteForce   (true: Recon       ) -> explanation verified
+ALERT: Spoofing     (true: Recon       ) -> explanation verified
+ALERT: Web          (true: Recon       ) -> explanation verified

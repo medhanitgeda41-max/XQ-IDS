@@ -1,0 +1,39 @@
+nohup: ignoring input
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+  1600 coalitions: 250 records done (57 s)
+  1600 coalitions: 500 records done (114 s)
+  1600 coalitions: 750 records done (172 s)
+  1600 coalitions: 1000 records done (229 s)
+  1600 coalitions: 1250 records done (286 s)
+  1600 coalitions: 1500 records done (344 s)
+  1600 coalitions: 1750 records done (401 s)
+  1600 coalitions: 2000 records done (458 s)
+  1600 coalitions: 2250 records done (516 s)
+  1600 coalitions: 2500 records done (573 s)
+  1600 coalitions: 2750 records done (630 s)
+  1600 coalitions: 3000 records done (688 s)
+  1600 coalitions: 3250 records done (745 s)
+  1600 coalitions: 3500 records done (803 s)
+  1600 coalitions: 3750 records done (860 s)
+  1600 coalitions: 4000 records done (918 s)
+  1600 coalitions: 4250 records done (975 s)
+  1600 coalitions: 4500 records done (1033 s)
+  1600 coalitions: 4750 records done (1090 s)
+  1600 coalitions: 5000 records done (1148 s)
+done: 1600 coalitions
+
+=== Per-record explanation check on this Raspberry Pi ===
+1600 coalitions: 5000 records | pass gate 4393/5000 | mean rho 0.953 | sign agreement 0.993 | SHAP time per alert: INT8 0.113 s, FP32 0.116 s, both (full check) 0.229 s
+
+Alerts only (records predicted as an attack), 1600 coalitions: 3514 | pass gate 3299/3514 | full check 0.229 s per alert
+
+Records passing the gate per predicted class (1600 coalitions):
+  Benign      1094/1486
+  BruteForce  188/216
+  DDoS        1249/1259
+  DoS         836/844
+  Mirai       417/422
+  Recon       255/289
+  Spoofing    142/214
+  Web         212/270
+Results saved to pi_peralert_results.csv

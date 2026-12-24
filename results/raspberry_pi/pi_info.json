@@ -1,0 +1,10 @@
+{
+ "model": "Raspberry Pi 5 Model B Rev 1.0",
+ "python": "3.13.5",
+ "runtime": "ai-edge-litert",
+ "os": "Linux-6.18.65+rpt-rpi-2712-aarch64-with-glibc2.41",
+ "cpu_count": 4,
+ "test_rows": 5000,
+ "shap_seconds_per_alert_mean": 0.039244276100021125,
+ "shap_seconds_per_alert_sd": 0.002893883884731432
+}

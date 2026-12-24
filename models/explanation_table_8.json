@@ -1,0 +1,122 @@
+{
+ "Benign": {
+  "result": "verified",
+  "top_reasons_int8": [
+   "Max",
+   "Number",
+   "HTTPS",
+   "Time_To_Live",
+   "Header_Length"
+  ],
+  "top_reasons_fp32": [
+   "Max",
+   "Number",
+   "HTTPS"
+  ]
+ },
+ "BruteForce": {
+  "result": "verified",
+  "top_reasons_int8": [
+   "SSH",
+   "Number",
+   "Rate",
+   "Tot sum",
+   "AVG"
+  ],
+  "top_reasons_fp32": [
+   "SSH",
+   "Number",
+   "Rate"
+  ]
+ },
+ "DDoS": {
+  "result": "verified",
+  "top_reasons_int8": [
+   "Number",
+   "rel_variation",
+   "Header_Length",
+   "Max",
+   "Protocol Type"
+  ],
+  "top_reasons_fp32": [
+   "Number",
+   "rel_variation",
+   "Header_Length"
+  ]
+ },
+ "DoS": {
+  "result": "verified",
+  "top_reasons_int8": [
+   "Number",
+   "HTTPS",
+   "UDP",
+   "Header_Length",
+   "TCP"
+  ],
+  "top_reasons_fp32": [
+   "HTTPS",
+   "Number",
+   "Header_Length"
+  ]
+ },
+ "Mirai": {
+  "result": "verified",
+  "top_reasons_int8": [
+   "Protocol Type",
+   "rel_variation",
+   "AVG",
+   "Tot sum",
+   "Number"
+  ],
+  "top_reasons_fp32": [
+   "Protocol Type",
+   "rel_variation",
+   "AVG"
+  ]
+ },
+ "Recon": {
+  "result": "verified",
+  "top_reasons_int8": [
+   "Number",
+   "rst_flag_number",
+   "syn_flag_number",
+   "Tot sum",
+   "HTTPS"
+  ],
+  "top_reasons_fp32": [
+   "Number",
+   "rst_flag_number",
+   "syn_flag_number"
+  ]
+ },
+ "Spoofing": {
+  "result": "verified",
+  "top_reasons_int8": [
+   "Min",
+   "HTTPS",
+   "AVG",
+   "Number",
+   "Max"
+  ],
+  "top_reasons_fp32": [
+   "Min",
+   "HTTPS",
+   "Number"
+  ]
+ },
+ "Web": {
+  "result": "verified",
+  "top_reasons_int8": [
+   "Number",
+   "HTTPS",
+   "HTTP",
+   "Rate",
+   "Max"
+  ],
+  "top_reasons_fp32": [
+   "HTTPS",
+   "Number",
+   "HTTP"
+  ]
+ }
+}

@@ -1,0 +1,10 @@
+class,top10_overlap,spearman_rho,result
+ALL,0.9,0.9918946301925025,verified
+Benign,1.0,0.9794819705434231,verified
+BruteForce,0.9,0.9835449466734384,verified
+DDoS,0.9,0.996551724137931,verified
+DoS,0.9,0.9888268156424582,verified
+Mirai,1.0,0.9939055358049774,verified
+Recon,1.0,0.9716312056737589,verified
+Spoofing,1.0,0.9804977145759269,verified
+Web,0.9,0.9865921787709497,verified

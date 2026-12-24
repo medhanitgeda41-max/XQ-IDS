@@ -1,0 +1,10 @@
+{
+ "Benign": "verified",
+ "BruteForce": "verified",
+ "DDoS": "verified",
+ "DoS": "verified",
+ "Mirai": "verified",
+ "Recon": "verified",
+ "Spoofing": "verified",
+ "Web": "verified"
+}

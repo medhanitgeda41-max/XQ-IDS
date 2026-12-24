@@ -1,0 +1,9 @@
+{
+ "files_of_grouped_types_in_two_splits": 0,
+ "rows_in_val_or_test_identical_to_train": 0,
+ "rows_train": 504051,
+ "rows_val": 108014,
+ "rows_test": 107872,
+ "chosen_feature_set": "engineered",
+ "chosen_network": "MLP 64-32"
+}
