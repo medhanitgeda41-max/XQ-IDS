@@ -1,7 +1,7 @@
 # XQ-IDS: an INT8 IoT intrusion detector with SHAP explanations verified on edge devices
 
 XQ-IDS detects benign traffic and seven attack families of CICIoT2023 (DDoS, DoS, Mirai, reconnaissance,
-spoofing, web-based, brute force) dataset  with a small INT8-quantized MLP. Each SHAP explanation is checked against
+spoofing, web-based, brute force) with a small INT8-quantized MLP. Each SHAP explanation is checked against
 the full-precision (FP32) model with a gate:
 - top-10 feature overlap ≥ 0.8;
 - Spearman ρ ≥ 0.9 on |SHAP|.
@@ -14,7 +14,7 @@ System with SHAP Explanations Verified on Edge Devices"* (ICIICE 2027).
 
 ## Main results (from the files in `results/`)
 
-### Detection: test set, 107,872 records from capture files unseen in training, 3 seeds
+### Detection: test set, 107,872 records, 3 seeds (17 traffic types tested on unseen capture files, 16 on the last part of their training captures)
 
 | Model | FP32 macro-F1 | INT8 macro-F1 |
 |---|---|---|
@@ -25,13 +25,14 @@ System with SHAP Explanations Verified on Edge Devices"* (ICIICE 2027).
 ### Model size and devices
 - **Model:** 4,904 parameters. INT8 file 10.0 kB, FP32 file 21.4 kB.
 - **On both devices:** on 5,000 test records, the INT8 predictions match TensorFlow Lite on every record (macro-F1 0.630).
-- **ESP32:** 0.27 ms per record (INT8), 0.18 ms (FP32). INT8 parameters 5.9 kB, FP32 19.2 kB.
+- **ESP32:** INT8 0.34 ms per record with int8 weights (5.9 kB of parameters) or 0.27 ms with int16 weights (10.6 kB); FP32 0.18 ms (19.2 kB).
 - **Raspberry Pi 5:** 0.024 ms per record (INT8), 0.007 ms (FP32).
 
 ### Explanation consistency
 | Platform | What is checked | Verified |
 |---|---|---|
-| Colab | class profiles (40 test records per class, 400 coalitions) | 8 of 8 classes (ρ 0.972–0.997) |
+| Colab | class profiles (40 validation records per class, 400 coalitions) | 8 of 8 classes (ρ 0.971–0.998); on 40 test records per class, same verdicts (ρ 0.972–0.997) |
+| Colab | every one of the same 5,000 records, 1,600 coalitions | identical to the Pi in every class: 4,393 of 5,000 records; 3,299 of 3,514 alerts; 0.35 s per record |
 | Raspberry Pi 5 | every record, 1,600 coalitions | 4,393 of 5,000 records; 3,299 of 3,514 alerts (93.9%); 0.23 s per alert |
 | ESP32 | 5 records per class, KernelSHAP computed on the chip, 400 coalitions | 33 of 40 records; 15.0 s per record |
 
@@ -46,6 +47,8 @@ coalitions agree to ρ 0.825, so the ESP32 matches Python as closely as Python m
 | `notebooks/XQ_IDS_Confusion.ipynb` | Rebuilds the same split (no training) and computes the confusion matrices of the deployed model |
 | `raspberry_pi/pi_benchmark.py` | Pi: accuracy, latency, size, memory, example alerts |
 | `raspberry_pi/pi_peralert.py` | Pi: per-record SHAP check with INT8 and FP32 (`python3 pi_peralert.py all 1600`) |
+| `notebooks/colab_peralert_check.py` | Colab: the same per-record check on the same 5,000 records and seeds, to compare with the Pi (identical counts in every class) |
+| `live/` | Live test on the Pi: packet capture → CICIoT2023 extractor → features → INT8 model → per-alert SHAP check (see `live/README_LIVE.md`) |
 | `esp32/make_esp32_headers.py` | Builds the ESP32 header files from the device files |
 | `esp32/xqids_esp32_v4/` | Arduino sketch (plain C): INT8 and FP32 inference, speed test, on-device KernelSHAP check (`xqids_shap.h`) |
 | `models/` | Deployed seed-42 models (`model_int8_8.tflite`, `model_fp32_8.tflite`), scaler, feature names, class profiles and verdicts |
@@ -60,7 +63,7 @@ coalitions agree to ρ 0.825, so the ESP32 matches Python as closely as Python m
 ### What `XQ_IDS_Formal.ipynb` does
 1. Reads every CSV file (nested folders too) and removes byte-identical copies.
 2. Cleans: missing or infinite values, duplicates, and rows that appear under two attack types.
-3. Builds a **leakage-free split**:
+3. Builds a **leakage-aware split**:
    - traffic types with ≥ 3 capture files: whole files go to training, validation or test (70/15/15);
    - other types: each file is split by position.
 4. Samples fairly across files.
@@ -84,7 +87,7 @@ included here. The notebook regenerates them.
 
 ## Notes and limitations
 - The devices replay pre-extracted CICIoT2023 records. Feature extraction from live packets is future work.
-- 16 traffic types have fewer than three capture files and are split by position inside each file, not by whole file.
+- 16 traffic types have fewer than three capture files and are split by position inside each file, not by whole file, so for them the test checks later traffic of a known capture, not an unseen capture. On the deployed seed-42 INT8 model, the 17 file-split types reach 79.6% accuracy (all attack records detected) and the 16 position-split types 57.0% (78.9% of attacks detected); see `results/colab/step9b_by_split_type_seed42.csv`.
 - On these devices, INT8 saves memory, not time: both the ESP32 and the Pi's runtime are faster in FP32 for this small MLP.
 
 ## AI use
